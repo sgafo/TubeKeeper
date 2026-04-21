@@ -14,12 +14,19 @@ import db.VideoDAO;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
+// import com.formdev.flatlaf.FlatLightLaf; Descomentar para cuando uses modo claro
+import com.formdev.flatlaf.FlatDarkLaf;
+// import javax.swing.UIManager; Esto se usa como "FlatlLaf.updateUI();" para actualizar de claro a oscuro
+
 public class Main {
 
     public static ArrayList<Video> SAMPLE_VIDEOS = new ArrayList<>();
     public static ArrayList<Playlist> SAMPLE_PLAYLISTS = new ArrayList<>();
 
     public static void main(String[] args) {
+        FlatDarkLaf.setup();
+        // FlatLightLaf.setup(); Este para modo claro
+
         ConfigManager cfg = new ConfigManager();
         if (cfg.isDemoMode()) {
           DatabaseManager.initializeDatabase();
